@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<!-- Define o tipo de documento como HTML5 -->
+<html lang="pt-BR">
+<!-- Define o idioma da página como português do Brasil -->
+
+<head>
+  <!-- Metadados e configurações da página -->
+  <meta charset="UTF-8" />
+  <!-- Define a codificação de caracteres para suportar acentos e ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Faz a página ser responsiva em dispositivos móveis -->
+  <title>Retrospectiva dia dos Namorados ❤️</title>
+  <!-- Título que aparece na aba do navegador -->
+
+  <!-- Importa fontes do Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Playfair Display: fonte serifada elegante para títulos -->
+  <!-- Lato: fonte sem-serifa limpa para corpo de texto -->
+
+  <style>
+    /* =============================================
+       VARIÁVEIS GLOBAIS (Design Tokens)
+       ============================================= */
+    :root {
+      /* Define variáveis CSS reutilizáveis em todo o documento */
+      --rosa-escuro: #b5294e;        /* Vermelho-rosado profundo: cor principal */
+      --rosa-medio: #e05c7a;         /* Rosa médio: destaques e botões */
+      --rosa-claro: #f9d0db;         /* Rosa claro: fundos suaves */
+      --creme: #fdf6f0;              /* Branco-creme: fundo geral da página */
+      --dourado: #c9945c;            /* Dourado terroso: acentos especiais */
+      --texto-escuro: #2c1a1a;       /* Quase-preto: texto principal */
+      --texto-medio: #6b3a3a;        /* Marrom médio: texto secundário */
+
+      /* Fontes */
+      --fonte-titulo: 'Playfair Display', serif;   /* Fonte para títulos */
+      --fonte-corpo: 'Lato', sans-serif;            /* Fonte para textos */
+
+      /* Transição padrão para animações suaves */
+      --transicao: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =============================================
+       RESET E BASE
+       ============================================= */
+    *, *::before, *::after {
+      /* Aplica estilos em todos os elementos e seus pseudo-elementos */
+      margin: 0;             /* Remove margens padrão do navegador */
+      padding: 0;            /* Remove padding padrão do navegador */
+      box-sizing: border-box; /* Faz padding/border entrar no tamanho total */
+    }
+
+    html {
+      scroll-behavior: smooth; /* Faz o scroll entre seções ser suave */
+    }
+
+    body {
+      font-family: var(--fonte-corpo);   /* Aplica a fonte padrão do corpo */
+      background-color: var(--creme);    /* Cor de fundo geral */
+      color: var(--texto-escuro);        /* Cor de texto padrão */
+      overflow-x: hidden;                /* Esconde scroll horizontal indesejado */
+    }
+
+    /* =============================================
+       TELA DE ENTRADA (INTRO)
+       ============================================= */
+    #intro {
+      position: fixed;          /* Fica fixo sobre todo o conteúdo */
+      inset: 0;                 /* Ocupa toda a tela (top/right/bottom/left = 0) */
+      background: var(--rosa-escuro); /* Fundo vermelho-rosado */
+      display: flex;            /* Usa flexbox para centralizar o conteúdo */
+      flex-direction: column;   /* Empilha os filhos verticalmente */
+      align-items: center;      /* Centraliza horizontalmente */
+      justify-content: center;  /* Centraliza verticalmente */
+      z-index: 9999;            /* Fica na frente de tudo */
+      transition: opacity 0.8s ease, visibility 0.8s ease; /* Animação de saída */
+      cursor: pointer;          /* Muda o cursor para indicar que é clicável */
+    }
+
+    #intro.saindo {
+      /* Classe adicionada pelo JS para esconder a intro */
+      opacity: 0;          /* Torna invisível */
+      visibility: hidden;  /* Remove do fluxo de interação */
+    }
+
+    .intro-coracao {
+      font-size: 5rem;        /* Tamanho grande para o emoji de coração */
+      animation: batimento 1.2s ease-in-out infinite; /* Animação de pulso */
+      margin-bottom: 1.5rem;  /* Espaço abaixo do coração */
+    }
+
+    .intro-titulo {
+      font-family: var(--fonte-titulo); /* Fonte elegante para o título */
+      font-size: clamp(2rem, 6vw, 3.5rem); /* Tamanho fluido: mínimo 2rem, ideal 6vw, máximo 3.5rem */
+      color: white;             /* Texto branco sobre fundo escuro */
+      text-align: center;       /* Centraliza o texto */
+      line-height: 1.2;         /* Entrelinhas compactas */
+      margin-bottom: 1rem;      /* Espaço abaixo do título */
+      font-style: italic;       /* Fonte em itálico para romantismo */
+    }
+
+    .intro-subtitulo {
+      color: var(--rosa-claro); /* Rosa claro para contraste suave */
+      font-size: 1rem;          /* Tamanho de fonte normal */
+      letter-spacing: 0.15em;   /* Espaçamento entre letras para elegância */
+      text-transform: uppercase; /* Letras maiúsculas */
+      margin-bottom: 2.5rem;    /* Espaço abaixo do subtítulo */
+    }
+
+    .intro-btn {
+      background: white;              /* Fundo branco */
+      color: var(--rosa-escuro);      /* Texto vermelho-rosado */
+      border: none;                   /* Sem borda */
+      padding: 0.9rem 2.5rem;         /* Espaço interno do botão */
+      font-family: var(--fonte-corpo); /* Fonte do corpo */
+      font-size: 1rem;                /* Tamanho do texto */
+      font-weight: 700;               /* Texto em negrito */
+      letter-spacing: 0.1em;          /* Leve espaçamento entre letras */
+      text-transform: uppercase;      /* Maiúsculas */
+      border-radius: 50px;            /* Bordas arredondadas (pill shape) */
+      cursor: pointer;                /* Cursor de clique */
+      transition: var(--transicao);   /* Animação suave ao hover */
+    }
+
+    .intro-btn:hover {
+      /* Efeito ao passar o mouse no botão */
+      transform: scale(1.06);         /* Aumenta levemente o tamanho */
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2); /* Sombra para destaque */
+    }
+
+    /* =============================================
+       PARTÍCULAS DE CORAÇÕES (FUNDO ANIMADO)
+       ============================================= */
+    #particulas {
+      position: fixed;    /* Fixo na tela, atrás do conteúdo */
+      inset: 0;           /* Ocupa toda a tela */
+      pointer-events: none; /* Não captura cliques do mouse */
+      z-index: 0;         /* Fica atrás de todo o conteúdo */
+      overflow: hidden;   /* Esconde corações que saem da tela */
+    }
+
+    .particula {
+      position: absolute;   /* Posição livre dentro do container */
+      font-size: 1.2rem;    /* Tamanho do emoji de coração */
+      opacity: 0;           /* Começa invisível */
+      animation: subir var(--dur, 6s) ease-in var(--delay, 0s) infinite;
+      /* Animação de subida com duração e delay variáveis (definidos pelo JS) */
+    }
+
+    /* =============================================
+       CONTEÚDO PRINCIPAL
+       ============================================= */
+    #conteudo {
+      position: relative; /* Necessário para z-index funcionar */
+      z-index: 1;         /* Fica acima das partículas */
+    }
+
+    /* =============================================
+       HERO (SEÇÃO PRINCIPAL DE ENTRADA)
+       ============================================= */
+    .hero {
+      min-height: 100vh;      /* Altura mínima de 100% da viewport */
+      display: flex;          /* Flexbox para centralizar */
+      flex-direction: column; /* Empilha verticalmente */
+      align-items: center;    /* Centraliza horizontalmente */
+      justify-content: center; /* Centraliza verticalmente */
+      text-align: center;     /* Texto centralizado */
+      padding: 4rem 2rem;     /* Espaçamento interno */
+      background: linear-gradient(
+        160deg,
+        var(--creme) 0%,
+        var(--rosa-claro) 50%,
+        var(--creme) 100%
+      );
+      /* Gradiente diagonal suave de creme para rosa e volta ao creme */
+    }
+
+    .hero-data {
+      font-size: 0.85rem;         /* Fonte pequena para a data */
+      letter-spacing: 0.3em;      /* Amplo espaçamento para estilo elegante */
+      text-transform: uppercase;  /* Maiúsculas */
+      color: var(--rosa-medio);   /* Cor rosa médio */
+      margin-bottom: 1.5rem;      /* Espaço abaixo */
+    }
+
+    .hero-titulo {
+      font-family: var(--fonte-titulo); /* Fonte serifada elegante */
+      font-size: clamp(2.5rem, 8vw, 5.5rem); /* Tamanho responsivo */
+      color: var(--rosa-escuro);   /* Cor principal */
+      line-height: 1.1;            /* Entrelinhas bem compactas */
+      margin-bottom: 1.5rem;       /* Espaço abaixo */
+      font-style: italic;          /* Itálico para romantismo */
+    }
+
+    .hero-titulo span {
+      /* Span dentro do título para estilo especial */
+      display: block;              /* Quebra a linha */
+      font-style: normal;          /* Sem itálico nesta parte */
+      font-weight: 700;            /* Negrito */
+      font-size: 0.55em;           /* Menor que o título principal */
+      letter-spacing: 0.08em;      /* Espaçamento entre letras */
+      color: var(--dourado);       /* Cor dourada especial */
+    }
+
+    .hero-subtitulo {
+      font-size: 1.1rem;           /* Tamanho de texto médio */
+      color: var(--texto-medio);   /* Cor marrom médio */
+      max-width: 500px;            /* Largura máxima para boa leitura */
+      line-height: 1.7;            /* Entrelinhas generosas */
+      margin-bottom: 3rem;         /* Espaço abaixo */
+    }
+
+    .hero-scroll {
+      display: flex;          /* Flexbox para ícone + texto */
+      flex-direction: column; /* Empilha verticalmente */
+      align-items: center;    /* Centraliza */
+      gap: 0.5rem;            /* Espaço entre ícone e texto */
+      color: var(--rosa-medio); /* Cor rosa */
+      font-size: 0.8rem;      /* Texto pequeno */
+      letter-spacing: 0.15em; /* Espaçamento entre letras */
+      text-transform: uppercase; /* Maiúsculas */
+      animation: pular 2s ease-in-out infinite; /* Animação de salto */
+    }
+
+    .hero-scroll svg {
+      width: 24px;   /* Largura do ícone SVG */
+      height: 24px;  /* Altura do ícone SVG */
+    }
+
+    /* =============================================
+       CONTADOR
+       ============================================= */
+    .contador-secao {
+      padding: 5rem 2rem;       /* Espaço interno generoso */
+      text-align: center;       /* Texto centralizado */
+      background: var(--rosa-escuro); /* Fundo vermelho-rosado escuro */
+    }
+
+    .contador-titulo {
+      font-family: var(--fonte-titulo); /* Fonte elegante */
+      font-size: clamp(1.2rem, 3vw, 1.6rem); /* Tamanho responsivo */
+      color: var(--rosa-claro); /* Rosa claro para contraste */
+      margin-bottom: 3rem;      /* Espaço abaixo */
+      font-style: italic;       /* Itálico */
+    }
+
+    .contador-grid {
+      display: flex;            /* Flexbox para os itens */
+      justify-content: center;  /* Centraliza os itens */
+      flex-wrap: wrap;          /* Quebra linha em telas pequenas */
+      gap: 2rem;                /* Espaço entre os itens */
+      max-width: 700px;         /* Largura máxima */
+      margin: 0 auto;           /* Centraliza o grid */
+    }
+
+    .contador-item {
+      display: flex;            /* Flexbox interno */
+      flex-direction: column;   /* Empilha número e rótulo */
+      align-items: center;      /* Centraliza */
+    }
+
+    .contador-numero {
+      font-family: var(--fonte-titulo); /* Fonte serifada para números */
+      font-size: clamp(3rem, 8vw, 5rem); /* Número grande e responsivo */
+      color: white;             /* Branco sobre fundo escuro */
+      font-weight: 700;         /* Negrito */
+      line-height: 1;           /* Sem espaço extra na linha */
+    }
+
+    .contador-label {
+      font-size: 0.75rem;         /* Texto pequeno */
+      letter-spacing: 0.2em;      /* Amplo espaçamento */
+      text-transform: uppercase;  /* Maiúsculas */
+      color: var(--rosa-claro);   /* Rosa claro */
+      margin-top: 0.5rem;         /* Espaço acima */
+    }
+
+    .contador-separador {
+      font-size: 3rem;          /* Tamanho grande para os dois pontos */
+      color: var(--rosa-medio); /* Cor rosa médio */
+      align-self: flex-start;   /* Alinha ao topo */
+      margin-top: 0.5rem;       /* Pequeno ajuste de posição */
+    }
+
+    /* =============================================
+       LINHA DO TEMPO (TIMELINE)
+       ============================================= */
+    .timeline-secao {
+      padding: 6rem 2rem;     /* Espaçamento generoso */
+      max-width: 800px;       /* Largura máxima para legibilidade */
+      margin: 0 auto;         /* Centraliza a seção */
+    }
+
+    .secao-titulo {
+      font-family: var(--fonte-titulo); /* Fonte elegante */
+      font-size: clamp(1.8rem, 5vw, 2.8rem); /* Tamanho responsivo */
+      color: var(--rosa-escuro); /* Cor principal */
+      text-align: center;       /* Centralizado */
+      margin-bottom: 0.75rem;   /* Espaço abaixo */
+      font-style: italic;       /* Itálico */
+    }
+
+    .secao-linha {
+      width: 60px;              /* Linha decorativa estreita */
+      height: 2px;              /* Linha fina */
+      background: var(--dourado); /* Cor dourada */
+      margin: 0 auto 4rem;      /* Centralizada com espaço abaixo */
+    }
+
+    .timeline {
+      position: relative;  /* Necessário para posicionar a linha central */
+    }
+
+    .timeline::before {
+      /* Cria a linha vertical central da timeline */
+      content: '';                 /* Elemento vazio (necessário para pseudo-elementos) */
+      position: absolute;          /* Posição absoluta dentro da timeline */
+      left: 50%;                   /* Centraliza horizontalmente */
+      transform: translateX(-50%); /* Ajuste fino para centralização exata */
+      width: 2px;                  /* Largura da linha */
+      height: 100%;                /* Altura total da timeline */
+      background: var(--rosa-claro); /* Cor rosa claro */
+    }
+
+    .timeline-item {
+      display: flex;           /* Flexbox para posicionar lado esquerdo/direito */
+      justify-content: flex-end; /* Alinha o conteúdo à direita por padrão */
+      padding-right: calc(50% + 2rem); /* Afasta do centro */
+      margin-bottom: 3rem;     /* Espaço entre itens */
+      position: relative;      /* Para posicionar o ponto central */
+      opacity: 0;              /* Começa invisível para animação de entrada */
+      transform: translateX(-30px); /* Começa deslocado à esquerda */
+      transition: opacity 0.6s ease, transform 0.6s ease; /* Animação suave */
+    }
+
+    .timeline-item:nth-child(even) {
+      /* Itens pares ficam do lado direito */
+      justify-content: flex-start; /* Alinha à esquerda */
+      padding-right: 0;            /* Remove padding da direita */
+      padding-left: calc(50% + 2rem); /* Adiciona padding da esquerda */
+      transform: translateX(30px); /* Começa deslocado à direita */
+    }
+
+    .timeline-item.visivel {
+      /* Classe adicionada quando o item entra na viewport */
+      opacity: 1;             /* Fica visível */
+      transform: translateX(0); /* Volta à posição original */
+    }
+
+    .timeline-ponto {
+      position: absolute;     /* Posicionado sobre a linha central */
+      left: 50%;              /* Centralizado horizontalmente */
+      transform: translateX(-50%); /* Ajuste de centralização */
+      width: 16px;            /* Tamanho do ponto */
+      height: 16px;           /* Tamanho do ponto */
+      border-radius: 50%;     /* Forma circular */
+      background: var(--rosa-escuro); /* Cor principal */
+      border: 3px solid var(--creme); /* Borda branca para destacar sobre a linha */
+      top: 1.5rem;            /* Alinha verticalmente com o card */
+      z-index: 1;             /* Fica acima da linha central */
+    }
+
+    .timeline-card {
+      background: white;           /* Fundo branco */
+      border-radius: 12px;         /* Bordas arredondadas */
+      padding: 1.5rem;             /* Espaço interno */
+      max-width: 300px;            /* Largura máxima do card */
+      box-shadow: 0 4px 20px rgba(181, 41, 78, 0.08); /* Sombra suave rosada */
+      border-left: 3px solid var(--rosa-medio); /* Borda esquerda colorida */
+    }
+
+    .timeline-item:nth-child(even) .timeline-card {
+      /* Cards do lado direito têm borda à direita */
+      border-left: none;            /* Remove borda esquerda */
+      border-right: 3px solid var(--rosa-medio); /* Adiciona borda direita */
+    }
+
+    .timeline-emoji {
+      font-size: 1.8rem;   /* Tamanho do emoji */
+      margin-bottom: 0.5rem; /* Espaço abaixo */
+    }
+
+    .timeline-data {
+      font-size: 0.75rem;         /* Texto bem pequeno */
+      letter-spacing: 0.15em;     /* Espaçamento entre letras */
+      text-transform: uppercase;  /* Maiúsculas */
+      color: var(--rosa-medio);   /* Rosa médio */
+      margin-bottom: 0.4rem;      /* Espaço abaixo */
+    }
+
+    .timeline-titulo {
+      font-family: var(--fonte-titulo); /* Fonte elegante */
+      font-size: 1.15rem;         /* Tamanho médio */
+      color: var(--rosa-escuro);  /* Cor principal */
+      margin-bottom: 0.5rem;      /* Espaço abaixo */
+    }
+
+    .timeline-texto {
+      font-size: 0.9rem;          /* Texto ligeiramente menor */
+      color: var(--texto-medio);  /* Cor marrom médio */
+      line-height: 1.6;           /* Entrelinhas generosas para leitura */
+    }
+
+    /* =============================================
+       GALERIA DE FOTOS (PLACEHOLDERS)
+       ============================================= */
+    .galeria-secao {
+      padding: 6rem 2rem;          /* Espaçamento generoso */
+      background: var(--rosa-claro); /* Fundo rosa claro */
+    }
+
+    .galeria-grid {
+      display: grid;               /* Grid para layout */
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+      /* Colunas automáticas com mínimo 200px e máximo igual */
+      gap: 1rem;                   /* Espaço entre as fotos */
+      max-width: 900px;            /* Largura máxima */
+      margin: 0 auto;              /* Centraliza */
+    }
+
+    .foto-card {
+      aspect-ratio: 1;             /* Proporção 1:1 (quadrado) */
+      border-radius: 12px;         /* Bordas arredondadas */
+      overflow: hidden;            /* Esconde o que sair do arredondado */
+      position: relative;         /* Para o overlay funcionar */
+      cursor: pointer;            /* Indica que é clicável */
+      transition: var(--transicao); /* Animação suave */
+    }
+
+    .foto-card:hover {
+      transform: scale(1.03);      /* Leve aumento ao passar o mouse */
+      box-shadow: 0 10px 30px rgba(181, 41, 78, 0.2); /* Sombra destacada */
+    }
+
+    .foto-placeholder {
+      width: 100%;                 /* Largura total */
+      height: 100%;                /* Altura total */
+      display: flex;               /* Flexbox para centralizar */
+      flex-direction: column;      /* Empilha verticalmente */
+      align-items: center;         /* Centraliza horizontalmente */
+      justify-content: center;     /* Centraliza verticalmente */
+      background: white;           /* Fundo branco */
+      gap: 0.5rem;                 /* Espaço entre ícone e texto */
+    }
+
+    .foto-placeholder-emoji {
+      font-size: 2.5rem;  /* Tamanho do emoji representativo */
+    }
+
+    .foto-placeholder-texto {
+      font-size: 0.75rem;         /* Texto pequeno */
+      color: var(--texto-medio);  /* Cor suave */
+      text-align: center;         /* Centralizado */
+      padding: 0 0.5rem;          /* Pequeno padding lateral */
+    }
+
+    /* Card maior para destaque */
+    .foto-card:first-child,
+    .foto-card:nth-child(5) {
+      grid-column: span 2;   /* Ocupa duas colunas */
+      grid-row: span 2;      /* Ocupa duas linhas (cria quadrado maior) */
+    }
+
+    /* =============================================
+       SEÇÃO DE MENSAGEM ESPECIAL
+       ============================================= */
+    .mensagem-secao {
+      padding: 7rem 2rem;       /* Espaçamento bem generoso */
+      text-align: center;       /* Texto centralizado */
+      max-width: 700px;         /* Largura máxima */
+      margin: 0 auto;           /* Centraliza */
+    }
+
+    .mensagem-aspas {
+      font-size: 6rem;              /* Aspas bem grandes */
+      font-family: var(--fonte-titulo); /* Fonte elegante */
+      color: var(--rosa-claro);     /* Rosa claro quase decorativo */
+      line-height: 0.5;             /* Sem espaço extra */
+      display: block;               /* Bloco para ocupar linha própria */
+      margin-bottom: 1.5rem;        /* Espaço abaixo */
+    }
+
+    .mensagem-texto {
+      font-family: var(--fonte-titulo); /* Fonte elegante para a mensagem */
+      font-size: clamp(1.3rem, 3.5vw, 2rem); /* Tamanho responsivo */
+      color: var(--texto-escuro);   /* Cor escura para legibilidade */
+      line-height: 1.6;             /* Entrelinhas generosas */
+      font-style: italic;           /* Itálico para estilo de citação */
+      margin-bottom: 2rem;          /* Espaço abaixo */
+    }
+
+    .mensagem-assinatura {
+      font-size: 0.85rem;           /* Texto pequeno */
+      color: var(--rosa-medio);     /* Rosa médio */
+      letter-spacing: 0.2em;        /* Espaçamento elegante */
+      text-transform: uppercase;    /* Maiúsculas */
+    }
+
+    /* =============================================
+       SEÇÃO "NOSSOS NÚMEROS"
+       ============================================= */
+    .numeros-secao {
+      padding: 5rem 2rem;          /* Espaçamento generoso */
+      background: white;           /* Fundo branco para variar */
+    }
+
+    .numeros-grid {
+      display: grid;               /* Layout em grade */
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+      /* Colunas automáticas responsivas */
+      gap: 2rem;                   /* Espaço entre itens */
+      max-width: 800px;            /* Largura máxima */
+      margin: 0 auto;              /* Centraliza */
+    }
+
+    .numero-item {
+      text-align: center;  /* Texto centralizado */
+      padding: 2rem 1rem;  /* Espaço interno */
+      border-radius: 16px; /* Bordas arredondadas */
+      transition: var(--transicao); /* Animação suave */
+    }
+
+    .numero-item:hover {
+      background: var(--rosa-claro); /* Fundo rosa ao hover */
+      transform: translateY(-4px);   /* Sobe ligeiramente ao hover */
+    }
+
+    .numero-valor {
+      font-family: var(--fonte-titulo); /* Fonte serifada para números */
+      font-size: clamp(2.5rem, 6vw, 4rem); /* Tamanho responsivo */
+      color: var(--rosa-escuro);       /* Cor principal */
+      font-weight: 700;                /* Negrito */
+      display: block;                  /* Bloco para ocupar linha própria */
+    }
+
+    .numero-descricao {
+      font-size: 0.85rem;              /* Texto pequeno */
+      color: var(--texto-medio);       /* Cor suave */
+      margin-top: 0.4rem;              /* Pequeno espaço acima */
+      line-height: 1.4;                /* Entrelinhas moderadas */
+    }
+
+    /* =============================================
+       FOOTER (RODAPÉ)
+       ============================================= */
+    .footer {
+      background: var(--rosa-escuro);  /* Fundo escuro */
+      color: var(--rosa-claro);        /* Texto rosa claro */
+      text-align: center;              /* Centralizado */
+      padding: 3rem 2rem;              /* Espaço interno */
+    }
+
+    .footer-coracao {
+      font-size: 2.5rem;      /* Coração médio */
+      display: block;          /* Bloco para ocupar linha própria */
+      margin-bottom: 1rem;     /* Espaço abaixo */
+      animation: batimento 1.5s ease-in-out infinite; /* Pulso animado */
+    }
+
+    .footer-texto {
+      font-family: var(--fonte-titulo); /* Fonte elegante */
+      font-size: 1.1rem;                /* Tamanho médio */
+      font-style: italic;               /* Itálico */
+      margin-bottom: 0.5rem;            /* Espaço abaixo */
+    }
+
+    .footer-sub {
+      font-size: 0.8rem;         /* Texto pequeno */
+      opacity: 0.6;              /* Levemente transparente */
+      letter-spacing: 0.1em;    /* Espaçamento sutil */
+    }
+
+    /* =============================================
+       MODAL DE FOTO
+       ============================================= */
+    #modal {
+      position: fixed;    /* Fixo na frente de tudo */
+      inset: 0;           /* Ocupa a tela toda */
+      background: rgba(44, 26, 26, 0.85); /* Overlay escuro semitransparente */
+      display: flex;       /* Flexbox para centralizar */
+      align-items: center; /* Centraliza verticalmente */
+      justify-content: center; /* Centraliza horizontalmente */
+      z-index: 8888;       /* Bem na frente, mas atrás da intro */
+      opacity: 0;          /* Começa invisível */
+      visibility: hidden;  /* Começa oculto */
+      transition: var(--transicao); /* Animação suave */
+    }
+
+    #modal.aberto {
+      opacity: 1;          /* Fica visível quando aberto */
+      visibility: visible; /* Fica acessível quando aberto */
+    }
+
+    .modal-conteudo {
+      background: white;         /* Fundo branco */
+      border-radius: 16px;       /* Bordas arredondadas */
+      padding: 2rem;             /* Espaço interno */
+      max-width: 500px;          /* Largura máxima */
+      width: 90%;                /* Largura responsiva */
+      text-align: center;        /* Texto centralizado */
+      position: relative;        /* Para o botão de fechar */
+      transform: scale(0.9);     /* Começa menor para animação */
+      transition: var(--transicao); /* Animação suave */
+    }
+
+    #modal.aberto .modal-conteudo {
+      transform: scale(1);  /* Escala normal quando aberto */
+    }
+
+    .modal-fechar {
+      position: absolute;  /* Posicionado dentro do card */
+      top: 1rem;           /* Distância do topo */
+      right: 1rem;         /* Distância da direita */
+      background: none;    /* Sem fundo */
+      border: none;        /* Sem borda */
+      font-size: 1.5rem;   /* Tamanho do X */
+      cursor: pointer;     /* Cursor de clique */
+      color: var(--texto-medio); /* Cor suave */
+      line-height: 1;      /* Sem espaço extra */
+    }
+
+    .modal-emoji {
+      font-size: 4rem;      /* Emoji grande */
+      display: block;       /* Bloco para linha própria */
+      margin-bottom: 1rem;  /* Espaço abaixo */
+    }
+
+    .modal-titulo {
+      font-family: var(--fonte-titulo); /* Fonte elegante */
+      font-size: 1.5rem;                /* Tamanho médio */
+      color: var(--rosa-escuro);        /* Cor principal */
+      margin-bottom: 0.75rem;           /* Espaço abaixo */
+    }
+
+    .modal-texto {
+      color: var(--texto-medio);  /* Cor suave */
+      line-height: 1.7;           /* Entrelinhas generosas */
+      font-size: 0.95rem;         /* Texto ligeiramente menor */
+    }
+
+    /* =============================================
+       ANIMAÇÕES (KEYFRAMES)
+       ============================================= */
+
+    /* Batimento cardíaco */
+    @keyframes batimento {
+      0%, 100% { transform: scale(1); }    /* Tamanho normal */
+      50%       { transform: scale(1.15); } /* Aumenta no meio */
+    }
+
+    /* Subida das partículas */
+    @keyframes subir {
+      0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+      /* Começa embaixo, invisível */
+      10%  { opacity: 0.6; }           /* Aparece logo no início */
+      90%  { opacity: 0.4; }           /* Começa a sumir perto do final */
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+      /* Termina acima da tela, invisível, com rotação */
+    }
+
+    /* Salto do indicador de scroll */
+    @keyframes pular {
+      0%, 100% { transform: translateY(0); }   /* Posição original */
+      50%       { transform: translateY(8px); } /* Desce levemente */
+    }
+
+    /* =============================================
+       RESPONSIVIDADE
+       ============================================= */
+    @media (max-width: 600px) {
+      /* Ajustes para telas pequenas (celulares) */
+
+      .timeline::before {
+        left: 1rem;          /* Move a linha para a esquerda */
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        /* Todos os itens ficam do mesmo lado em mobile */
+        justify-content: flex-start; /* Alinha à esquerda */
+        padding-left: 3rem;          /* Espaço para a linha central */
+        padding-right: 0;            /* Remove padding direito */
+        transform: translateX(-20px); /* Animação de entrada pela esquerda */
+      }
+
+      .timeline-ponto {
+        left: 1rem;           /* Alinha com a linha */
+        transform: none;      /* Remove o transform de centralização */
+      }
+
+      .timeline-item:nth-child(even) .timeline-card {
+        border-right: none;                        /* Remove borda direita */
+        border-left: 3px solid var(--rosa-medio);  /* Adiciona borda esquerda */
+      }
+
+      .timeline-card {
+        max-width: 100%;      /* Ocupa toda a largura disponível */
+      }
+
+      .foto-card:first-child,
+      .foto-card:nth-child(5) {
+        grid-column: span 1;  /* Em mobile, volta ao tamanho normal */
+        grid-row: span 1;     /* Em mobile, volta ao tamanho normal */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       TELA DE ENTRADA (SPLASH SCREEN)
+       ============================================= -->
+  <div id="intro">
+    <!-- Container da tela inicial que cobre tudo ao carregar -->
+    <div class="intro-coracao">💖</div>
+    <!-- Coração animado com pulso -->
+
+    <h1 class="intro-titulo">
+      Nossa<br>História de Amor
+    </h1>
+    <!-- Título principal da intro com quebra de linha manual -->
+
+    <p class="intro-subtitulo">Dia dos Namorados · 12 de Junho</p>
+    <!-- Subtítulo com a data especial -->
+
+    <button class="intro-btn" id="btn-entrar">Reviver cada momento ❤️</button>
+    <!-- Botão que dispara a abertura da retrospectiva -->
+  </div>
+
+  <!-- =============================================
+       PARTÍCULAS DE CORAÇÕES (FUNDO)
+       ============================================= -->
+  <div id="particulas"></div>
+  <!-- Container onde o JS vai inserir os corações animados -->
+
+  <!-- =============================================
+       CONTEÚDO PRINCIPAL DA PÁGINA
+       ============================================= -->
+  <main id="conteudo">
+
+    <!-- SEÇÃO 1: HERO -->
+    <section class="hero">
+      <p class="hero-data">12 de Junho · Dia dos Namorados</p>
+      <!-- Data exibida discretamente acima do título -->
+
+      <h1 class="hero-titulo">
+        <span>Um ano de</span>
+        Amor sem fim
+      </h1>
+      <!-- Título principal do hero com destaque em span -->
+
+      <p class="hero-subtitulo">
+        Cada beijo, cada abraço, cada momento juntos ficou guardado aqui.
+        Esta é a nossa história.
+      </p>
+      <!-- Texto descritivo do hero -->
+
+      <!-- Indicador de scroll animado -->
+      <div class="hero-scroll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <!-- Ícone SVG de seta para baixo indicando que deve rolar a página -->
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        role para baixo
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: CONTADOR DE TEMPO JUNTOS -->
+    <section class="contador-secao">
+      <p class="contador-titulo">Já se passaram…</p>
+      <!-- Introdução do contador -->
+
+      <div class="contador-grid">
+        <!-- Grid que contém os blocos de tempo -->
+
+        <div class="contador-item">
+          <span class="contador-numero" id="cnt-anos">0</span>
+          <!-- Número atualizado pelo JS: anos juntos -->
+          <span class="contador-label">Anos</span>
+        </div>
+
+        <div class="contador-separador">:</div>
+        <!-- Separador visual entre os blocos de tempo -->
+
+        <div class="contador-item">
+          <span class="contador-numero" id="cnt-meses">0</span>
+          <!-- Número atualizado pelo JS: meses -->
+          <span class="contador-label">Meses</span>
+        </div>
+
+        <div class="contador-separador">:</div>
+
+        <div class="contador-item">
+          <span class="contador-numero" id="cnt-dias">0</span>
+          <!-- Número atualizado pelo JS: dias -->
+          <span class="contador-label">Dias</span>
+        </div>
+
+        <div class="contador-separador">:</div>
+
+        <div class="contador-item">
+          <span class="contador-numero" id="cnt-horas">0</span>
+          <!-- Número atualizado pelo JS: horas -->
+          <span class="contador-label">Horas</span>
+        </div>
+
+        <div class="contador-separador">:</div>
+
+        <div class="contador-item">
+          <span class="contador-numero" id="cnt-min">0</span>
+          <!-- Número atualizado pelo JS: minutos -->
+          <span class="contador-label">Min</span>
+        </div>
+
+        <div class="contador-separador">:</div>
+
+        <div class="contador-item">
+          <span class="contador-numero" id="cnt-seg">0</span>
+          <!-- Número atualizado pelo JS: segundos em tempo real -->
+          <span class="contador-label">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: LINHA DO TEMPO -->
+    <section class="timeline-secao">
+      <h2 class="secao-titulo">Nossa linha do tempo</h2>
+      <!-- Título da seção -->
+      <div class="secao-linha"></div>
+      <!-- Linha decorativa abaixo do título -->
+
+      <div class="timeline">
+        <!-- Container da linha do tempo -->
+
+        <!-- Item 1 da timeline -->
+        <div class="timeline-item">
+          <div class="timeline-ponto"></div>
+          <!-- Ponto circular sobre a linha central -->
+          <div class="timeline-card">
+            <div class="timeline-emoji">❤️​</div>
+            <p class="timeline-data">O primeiro encontro</p>
+            <h3 class="timeline-titulo">Quando tudo começou</h3>
+            <p class="timeline-texto">
+              Lembro de que você estava perdida no CFM na UFSC, e eu estava apaixanado em você, então comecei a conversar com  você e fiquei feliz por ter aceitado ser a minha dupla em quimíca geral experimental       </p>
+          </div>
+        </div>
+
+        <!-- Item 2 da timeline (lado direito) -->
+        <div class="timeline-item">
+          <div class="timeline-ponto"></div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">🫦​</div>
+            <p class="timeline-data">O primeiro date</p>
+            <h3 class="timeline-titulo">Herbário</h3>
+            <p class="timeline-texto">
+              lembro de ter me declarado meu amor por você nas redes sociais, então te levei em um local com pouqissima pessoas para a gente se beijar🫦​🫦​🫦​
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="timeline-item">
+          <div class="timeline-ponto"></div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">🏠</div>
+            <p class="timeline-data">Nosso cantinho</p>
+            <h3 class="timeline-titulo">a casa da vó</h3>
+            <p class="timeline-texto">
+              Lembro da nosso primeira vez que te levei na casa da minha vó, estqava com muita tesão, então te levei no meu quarto e transamos muito.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="timeline-item">
+          <div class="timeline-ponto"></div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">❤️</div>
+            <p class="timeline-data">Hoje · 12 de Junho</p>
+            <h3 class="timeline-titulo">E ainda estamos aqui</h3>
+            <p class="timeline-texto">
+              Com o mesmo amor do primeiro dia, multiplicado por cada momento
+              compartilhado. E há muito mais por vir.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: MENSAGEM ESPECIAL -->
+    <section class="mensagem-secao">
+      <span class="mensagem-aspas">"</span>
+      <!-- Aspas decorativas gigantes -->
+
+      <p class="mensagem-texto">
+        Você é a melhor parte de cada dia meu. A pessoa com quem quero
+        compartilhar todos os próximos capítulos da vida.
+        Obrigado(a) por fazer tudo valer mais a pena.
+      </p>
+      <!-- Mensagem de amor principal -->
+
+      <p class="mensagem-assinatura">Com todo o meu amor · Dia dos Namorados</p>
+      <!-- Assinatura da mensagem -->
+    </section>
+
+    <!-- SEÇÃO 6: NOSSOS NÚMEROS -->
+    <section class="numeros-secao">
+      <h2 class="secao-titulo">Em números</h2>
+      <!-- Título da seção de estatísticas -->
+      <div class="secao-linha"></div>
+
+      <div class="numeros-grid">
+        <!-- Grid de estatísticas divertidas -->
+
+        <div class="numero-item">
+          <span class="numero-valor" data-alvo="365">0</span>
+          <!-- Número que anima de 0 até o data-alvo -->
+          <span class="numero-descricao">dias de sorriso garantido</span>
+        </div>
+
+        <div class="numero-item">
+          <span class="numero-valor" data-alvo="∞">∞</span>
+          <!-- Símbolo de infinito (não anima) -->
+          <span class="numero-descricao">abraços que nunca são suficientes</span>
+        </div>
+
+        <div class="numero-item">
+          <span class="numero-valor" data-alvo="1">0</span>
+          <span class="numero-descricao">restaurantes experimentados juntos</span>
+        </div>
+
+        <div class="numero-item">
+          <span class="numero-valor" data-alvo="1000">0</span>
+          <span class="numero-descricao">mensagens de "você tá bem?" por dia</span>
+        </div>
+
+        <div class="numero-item">
+          <span class="numero-valor" data-alvo="1">0</span>
+          <span class="numero-descricao">pessoa que me faz querer ser melhor</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-coracao">💖</span>
+    <!-- Coração animado no footer -->
+    <p class="footer-sub">Feito com amor · Dia dos Namorados 2026</p>
+  </footer>
+
+  <!-- =============================================
+       MODAL DE DETALHES DA MEMÓRIA
+       ============================================= -->
+  <div id="modal">
+    <!-- Overlay escuro do modal -->
+    <div class="modal-conteudo">
+      <button class="modal-fechar" id="btn-fechar-modal">✕</button>
+      <!-- Botão X para fechar o modal -->
+
+      <span class="modal-emoji" id="modal-emoji">💖</span>
+      <!-- Emoji da memória selecionada -->
+
+      <h3 class="modal-titulo" id="modal-titulo">Título</h3>
+      <!-- Título dinâmico preenchido pelo JS -->
+
+      <p class="modal-texto" id="modal-texto">Texto</p>
+      <!-- Texto dinâmico preenchido pelo JS -->
+    </div>
+  </div>
+
+  <!-- =============================================
+       JAVASCRIPT
+       ============================================= -->
+  <script>
+    // =============================================
+    // 1. CONFIGURAÇÃO INICIAL
+    // =============================================
+
+    // Data de início do relacionamento (ajuste conforme necessário)
+    const DATA_INICIO = new Date('2024-06-12T00:00:00');
+    // Cria um objeto Date com a data de início do relacionamento
+
+    // =============================================
+    // 2. TELA DE INTRO
+    // =============================================
+
+    const intro = document.getElementById('intro');
+    // Captura o elemento da tela de intro
+
+    const btnEntrar = document.getElementById('btn-entrar');
+    // Captura o botão de entrada
+
+    function fecharIntro() {
+      // Função que fecha a tela de intro com animação
+      intro.classList.add('saindo');
+      // Adiciona a classe 'saindo' que aplica opacity:0 e visibility:hidden via CSS
+    }
+
+    btnEntrar.addEventListener('click', fecharIntro);
+    // Quando clicado, chama fecharIntro
+
+    intro.addEventListener('click', fecharIntro);
+    // Clicar em qualquer lugar da intro também fecha (UX mais intuitivo)
+
+    // =============================================
+    // 3. PARTÍCULAS DE CORAÇÕES ANIMADAS
+    // =============================================
+
+    const containerParticulas = document.getElementById('particulas');
+    // Captura o container das partículas
+
+    const EMOJIS_AMOR = ['❤️', '💖', '💕', '💗', '🌹', '💝', '💞'];
+    // Lista de emojis que podem aparecer como partículas
+
+    function criarParticula() {
+      // Cria uma única partícula (coração flutuante)
+
+      const el = document.createElement('div');
+      // Cria um novo elemento div para a partícula
+
+      el.classList.add('particula');
+      // Aplica a classe CSS 'particula' com os estilos e animação
+
+      el.textContent = EMOJIS_AMOR[Math.floor(Math.random() * EMOJIS_AMOR.length)];
+      // Escolhe um emoji aleatório da lista
+
+      el.style.left = Math.random() * 100 + 'vw';
+      // Posição horizontal aleatória em toda a largura da tela
+
+      el.style.setProperty('--dur', (5 + Math.random() * 8) + 's');
+      // Duração aleatória entre 5s e 13s (variável CSS usada no keyframe)
+
+      el.style.setProperty('--delay', (Math.random() * 5) + 's');
+      // Delay de início aleatório entre 0s e 5s
+
+      el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      // Tamanho aleatório entre 0.8rem e 2rem
+
+      containerParticulas.appendChild(el);
+      // Adiciona a partícula ao DOM dentro do container
+
+      // Remove a partícula depois que a animação termina para não acumular no DOM
+      const duracao = parseFloat(el.style.getPropertyValue('--dur')) * 1000;
+      const delay = parseFloat(el.style.getPropertyValue('--delay')) * 1000;
+      setTimeout(() => el.remove(), duracao + delay + 500);
+      // Remove 500ms após o fim da animação para ter margem de segurança
+    }
+
+    // Cria partículas inicialmente
+    for (let i = 0; i < 20; i++) {
+      // Loop que cria 20 partículas de uma vez ao carregar
+      setTimeout(() => criarParticula(), i * 200);
+      // Cada uma aparece com 200ms de diferença para não ser simultâneo
+    }
+
+    setInterval(criarParticula, 1500);
+    // Cria uma nova partícula a cada 1.5 segundos indefinidamente
+
+    // =============================================
+    // 4. CONTADOR DE TEMPO JUNTOS
+    // =============================================
+
+    function atualizarContador() {
+      // Atualiza todos os campos do contador com o tempo decorrido
+
+      const agora = new Date();
+      // Data e hora atuais
+
+      // Calcula diferença total em milissegundos
+      const diff = agora - DATA_INICIO;
+      // Subtrai as datas → resultado em ms
+
+      // Converte para unidades de tempo
+      const seg = Math.floor(diff / 1000) % 60;
+      // Segundos: divide por 1000 e pega o resto da divisão por 60
+
+      const min = Math.floor(diff / (1000 * 60)) % 60;
+      // Minutos: divide por 60000 e pega o resto da divisão por 60
+
+      const horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+      // Horas: divide por 3600000 e pega o resto da divisão por 24
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24)) % 30;
+      // Dias: divide pela duração de um dia e pega o resto da divisão por 30
+
+      const meses = Math.floor(diff / (1000 * 60 * 60 * 24 * 30)) % 12;
+      // Meses: aproximação usando 30 dias por mês, resto de 12
+
+      const anos = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+      // Anos: divisão pela duração aproximada de um ano em ms
+
+      // Atualiza os elementos HTML com os valores calculados
+      document.getElementById('cnt-seg').textContent = String(seg).padStart(2, '0');
+      // padStart garante que o número sempre tenha 2 dígitos (ex: "05")
+
+      document.getElementById('cnt-min').textContent = String(min).padStart(2, '0');
+      document.getElementById('cnt-horas').textContent = String(horas).padStart(2, '0');
+      document.getElementById('cnt-dias').textContent = String(dias).padStart(2, '0');
+      document.getElementById('cnt-meses').textContent = String(meses).padStart(2, '0');
+      document.getElementById('cnt-anos').textContent = String(anos).padStart(2, '0');
+    }
+
+    atualizarContador(); // Chama imediatamente ao carregar para evitar delay
+    setInterval(atualizarContador, 1000); // Atualiza a cada 1 segundo
+
+    // =============================================
+    // 5. ANIMAÇÃO DE ENTRADA DA TIMELINE (SCROLL)
+    // =============================================
+
+    const itensTimeline = document.querySelectorAll('.timeline-item');
+    // Captura todos os items da timeline
+
+    const observador = new IntersectionObserver(
+      // Cria um observador que monitora quando elementos entram na viewport
+      (entradas) => {
+        // Callback chamado quando um elemento é observado
+        entradas.forEach(entrada => {
+          // Itera sobre todos os elementos monitorados
+
+          if (entrada.isIntersecting) {
+            // Se o elemento está visível na tela
+            entrada.target.classList.add('visivel');
+            // Adiciona a classe que faz o elemento aparecer (opacity:1, transform:0)
+            observador.unobserve(entrada.target);
+            // Para de observar o elemento (a animação já foi executada)
+          }
+        });
+      },
+      { threshold: 0.2 }
+      // threshold: 0.2 significa que ativa quando 20% do elemento está visível
+    );
+
+    itensTimeline.forEach(item => observador.observe(item));
+    // Registra cada item da timeline no observador
+
+    // =============================================
+    // 6. ANIMAÇÃO DOS NÚMEROS (CONTAGEM PROGRESSIVA)
+    // =============================================
+
+    const numerosValor = document.querySelectorAll('.numero-valor[data-alvo]');
+    // Captura todos os elementos que têm o atributo data-alvo numérico
+
+    const observadorNumeros = new IntersectionObserver(
+      // Novo observador especificamente para os números
+      (entradas) => {
+        entradas.forEach(entrada => {
+          if (entrada.isIntersecting) {
+            // Quando o número entra na viewport
+
+            const el = entrada.target;       // O elemento do número
+            const alvo = el.dataset.alvo;    // Valor final (do data-alvo)
+
+            if (alvo === '∞') return;
+            // Se for infinito, não anima
+
+            const fim = parseInt(alvo);     // Converte string para número inteiro
+            const inicio = 0;              // Começa do zero
+            const duracao = 1500;          // Duração da animação em ms
+            const inicioTempo = performance.now(); // Marca o início da animação
+
+            function animar(tempoAtual) {
+              // Função chamada a cada frame da animação
+              const progresso = Math.min((tempoAtual - inicioTempo) / duracao, 1);
+              // Calcula o progresso de 0 a 1 (max 1)
+
+              const easing = 1 - Math.pow(1 - progresso, 3);
+              // Aplica easing cúbico: começa rápido e desacelera no final
+
+              el.textContent = Math.floor(easing * fim);
+              // Atualiza o texto com o valor interpolado
+
+              if (progresso < 1) requestAnimationFrame(animar);
+              // Se não terminou, continua no próximo frame
+              else el.textContent = fim;
+              // Garante que o valor final exato seja exibido
+            }
+
+            requestAnimationFrame(animar);
+            // Inicia a animação no próximo frame do browser
+
+            observadorNumeros.unobserve(el);
+            // Para de observar depois que a animação iniciou
+          }
+        });
+      },
+      { threshold: 0.5 }
+      // Ativa quando 50% do número está visível
+    );
+
+    numerosValor.forEach(num => observadorNumeros.observe(num));
+    // Registra cada número para ser observado
+
+    // =============================================
+    // 7. MODAL DE MEMÓRIAS
+    // =============================================
+
+    const modal = document.getElementById('modal');
+    // Captura o elemento do modal
+
+    const modalEmoji = document.getElementById('modal-emoji');
+    // Captura o span do emoji dentro do modal
+
+    const modalTitulo = document.getElementById('modal-titulo');
+    // Captura o título dentro do modal
+
+    const modalTexto = document.getElementById('modal-texto');
+    // Captura o texto dentro do modal
+
+    const btnFecharModal = document.getElementById('btn-fechar-modal');
+    // Captura o botão X de fechar
+
+    function abrirModal(titulo, emoji, texto) {
+      // Função que abre o modal com conteúdo dinâmico
+
+      modalEmoji.textContent = emoji;    // Define o emoji
+      modalTitulo.textContent = titulo;  // Define o título
+      modalTexto.textContent = texto;    // Define o texto
+
+      modal.classList.add('aberto');
+      // Adiciona a classe que torna o modal visível via CSS
+    }
+
+    function fecharModal() {
+      // Função que fecha o modal
+      modal.classList.remove('aberto');
+      // Remove a classe 'aberto' → CSS esconde o modal
+    }
+
+    // Captura todos os cards de foto e adiciona clique
+    document.querySelectorAll('.foto-card').forEach(card => {
+      // Itera sobre cada card de foto
+
+      card.addEventListener('click', () => {
+        // Adiciona evento de clique no card
+
+        abrirModal(
+          card.dataset.titulo,  // Lê o data-titulo do HTML
+          card.dataset.emoji,   // Lê o data-emoji do HTML
+          card.dataset.texto    // Lê o data-texto do HTML
+        );
+      });
+    });
+
+    btnFecharModal.addEventListener('click', fecharModal);
+    // Fechar pelo botão X
+
+    modal.addEventListener('click', (e) => {
+      // Fecha o modal se clicar no fundo escuro (fora do conteúdo)
+      if (e.target === modal) fecharModal();
+      // Só fecha se o clique foi exatamente no overlay, não no conteúdo
+    });
+
+    document.addEventListener('keydown', (e) => {
+      // Fecha o modal ao pressionar ESC no teclado
+      if (e.key === 'Escape') fecharModal();
+    });
+
+    // =============================================
+    // 8. RESPEITAR PREFERÊNCIA DE MOVIMENTO REDUZIDO
+    // =============================================
+
+    const prefereMovimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Verifica se o usuário configurou "Reduzir movimento" no sistema operacional
+
+    if (prefereMovimentoReduzido.matches) {
+      // Se a preferência está ativa
+
+      document.querySelectorAll('.particula').forEach(p => p.remove());
+      // Remove todas as partículas existentes
+
+      containerParticulas.innerHTML = '';
+      // Limpa o container de partículas
+
+      clearInterval(); // Para a criação de novas partículas (acessibilidade)
+    }
+  </script>
+
+</body>
+</html>
